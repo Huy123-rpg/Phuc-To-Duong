@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+ai:
+  api:
+    url: ${AI_API_URL:https://api.openai.com/v1/chat/completions}
+    key: ${AI_API_KEY}
+
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
