@@ -8,6 +8,7 @@ import androidx.security.crypto.MasterKey;
 public class SecurePrefsManager {
     private static final String PREFS_NAME = "secure_ai_prefs";
     private static final String KEY_JWT_TOKEN = "jwt_token";
+    private static final String KEY_REFRESH_TOKEN = "refresh_token";
     private final SharedPreferences prefs;
 
     public SecurePrefsManager(Context context) {
@@ -33,6 +34,14 @@ public class SecurePrefsManager {
 
     public String getToken() {
         return prefs.getString(KEY_JWT_TOKEN, null);
+    }
+
+    public void saveRefreshToken(String refreshToken) {
+        prefs.edit().putString(KEY_REFRESH_TOKEN, refreshToken).apply();
+    }
+
+    public String getRefreshToken() {
+        return prefs.getString(KEY_REFRESH_TOKEN, null);
     }
 
     public void clear() {

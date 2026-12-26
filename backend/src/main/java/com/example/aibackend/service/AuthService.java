@@ -81,9 +81,7 @@ public class AuthService {
         user.setLastLoginAt(OffsetDateTime.now(ZoneOffset.UTC));
         userRepo.save(user);
 
-        String displayName = profileRepo.findById(user.getId())
-                .map(UserProfile::getDisplayName)
-                .orElse(user.getEmail());
+        String displayName = getDisplayName(user.getId(), user.getEmail());
 
         return createSessionAndTokens(user, displayName, req.deviceId(), req.deviceName());
     }
@@ -108,11 +106,15 @@ public class AuthService {
 
         AppUser user = userRepo.findById(session.getUserId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Tài khoản không tồn tại"));
-        String displayName = profileRepo.findById(user.getId())
-                .map(UserProfile::getDisplayName)
-                .orElse(user.getEmail());
+        String displayName = getDisplayName(user.getId(), user.getEmail());
 
         return createSessionAndTokens(user, displayName, session.getDeviceId(), session.getDeviceName());
+    }
+
+    private String getDisplayName(UUID userId, String fallbackEmail) {
+        return profileRepo.findById(userId)
+                .map(UserProfile::getDisplayName)
+                .orElse(fallbackEmail);
     }
 
     @Transactional

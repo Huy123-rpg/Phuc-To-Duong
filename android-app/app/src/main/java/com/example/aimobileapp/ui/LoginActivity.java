@@ -46,9 +46,12 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onResponse(@NonNull Call<AuthModels.AuthResponse> call,
                                    @NonNull Response<AuthModels.AuthResponse> response) {
+                if (isFinishing() || isDestroyed()) return;
                 setLoading(false);
                 if (response.isSuccessful() && response.body() != null) {
-                    new SecurePrefsManager(LoginActivity.this).saveToken(response.body().accessToken);
+                    SecurePrefsManager prefs = new SecurePrefsManager(LoginActivity.this);
+                    prefs.saveToken(response.body().accessToken);
+                    prefs.saveRefreshToken(response.body().refreshToken);
                     startActivity(new Intent(LoginActivity.this, MainActivity.class));
                     finish();
                 } else {
@@ -58,6 +61,7 @@ public class LoginActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(@NonNull Call<AuthModels.AuthResponse> call, @NonNull Throwable t) {
+                if (isFinishing() || isDestroyed()) return;
                 setLoading(false);
                 showError("Lỗi kết nối mạng: " + t.getMessage());
             }
