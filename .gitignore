@@ -44,3 +44,8 @@ secrets.properties
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Local AI skills, docs, and database schema (do not push)
+.agents/
+*.md
+database/
