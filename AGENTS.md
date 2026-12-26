@@ -14,6 +14,7 @@
 ## 2. Quy tắc Kỹ thuật (Tech Stack)
 - **Android (`android-app/`):** Chỉ dùng Java 17, MVVM, ViewBinding, Retrofit2 + OkHttp3, Room, Hilt, Glide. Không dùng `AsyncTask` hay `findViewById`.
 - **Backend (`backend/`):** Spring Boot 3 (Java 17), Microsoft SQL Server (Spring Data JPA), Redis (Rate Limit & Cache). Mọi secret đọc từ biến môi trường (`.env`).
+- **Database Schema:** Bắt buộc bám sát file `database/PhucToDuong_schema.sql` (tên bảng, cột, kiểu dữ liệu `UNIQUEIDENTIFIER` / `DATETIMEOFFSET(3)`, soft delete `deleted_at`, và các quy tắc nghiệp vụ ở mục 16).
 
 ## 3. Quy tắc Git & Quản lý
 - Không bao giờ commit file `.env`, `*.keystore`, `*.jks`, `local.properties`.
