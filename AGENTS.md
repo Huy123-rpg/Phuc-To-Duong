@@ -9,6 +9,7 @@
   - Mọi query SQL Server phải dùng JPA/Parameterized Query (chống SQL Injection).
   - Trên Android, token phải lưu bằng `EncryptedSharedPreferences`, không log dữ liệu nhạy cảm ở bản Release.
 - **Khi hoàn thành logic nghiệp vụ:** BẮT BUỘC áp dụng `tdd-verification` — chạy build/test thực tế (`mvn test` hoặc `./gradlew assembleDebug`) và báo cáo kết quả sau lần sửa cuối cùng.
+- **Khi tạo hoặc sửa giao diện (Activity, Fragment, XML Layout):** BẮT BUỘC đọc và tuân theo skill `ui-ux-design` (Material 3, hỗ trợ Dark Mode, đủ 4 trạng thái Loading/Success/Empty/Error, vùng chạm >= 48dp).
 
 ## 2. Quy tắc Kỹ thuật (Tech Stack)
 - **Android (`android-app/`):** Chỉ dùng Java 17, MVVM, ViewBinding, Retrofit2 + OkHttp3, Room, Hilt, Glide. Không dùng `AsyncTask` hay `findViewById`.
