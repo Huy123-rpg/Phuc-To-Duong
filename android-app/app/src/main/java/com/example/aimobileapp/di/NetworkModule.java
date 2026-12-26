@@ -1,12 +1,17 @@
 package com.example.aimobileapp.di;
 
+import android.content.Context;
 import com.example.aimobileapp.BuildConfig;
+import com.example.aimobileapp.data.local.SecurePrefsManager;
 import com.example.aimobileapp.data.remote.AiApiService;
+import com.example.aimobileapp.data.remote.AuthApiService;
+import com.example.aimobileapp.data.remote.AuthInterceptor;
 import java.util.concurrent.TimeUnit;
 import javax.inject.Singleton;
 import dagger.Module;
 import dagger.Provides;
 import dagger.hilt.InstallIn;
+import dagger.hilt.android.qualifiers.ApplicationContext;
 import dagger.hilt.components.SingletonComponent;
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
@@ -19,11 +24,12 @@ public class NetworkModule {
 
     @Provides
     @Singleton
-    public static OkHttpClient provideOkHttpClient() {
+    public static OkHttpClient provideOkHttpClient(@ApplicationContext Context context) {
         OkHttpClient.Builder builder = new OkHttpClient.Builder()
                 .connectTimeout(15, TimeUnit.SECONDS)
                 .readTimeout(60, TimeUnit.SECONDS)
-                .writeTimeout(30, TimeUnit.SECONDS);
+                .writeTimeout(30, TimeUnit.SECONDS)
+                .addInterceptor(new AuthInterceptor(new SecurePrefsManager(context)));
 
         if (BuildConfig.DEBUG) {
             HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
@@ -47,5 +53,11 @@ public class NetworkModule {
     @Singleton
     public static AiApiService provideAiApiService(Retrofit retrofit) {
         return retrofit.create(AiApiService.class);
+    }
+
+    @Provides
+    @Singleton
+    public static AuthApiService provideAuthApiService(Retrofit retrofit) {
+        return retrofit.create(AuthApiService.class);
     }
 }

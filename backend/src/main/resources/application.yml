@@ -4,9 +4,26 @@ server:
 ai:
   api:
     url: ${AI_API_URL:https://api.openai.com/v1/chat/completions}
-    key: ${AI_API_KEY}
+    key: ${AI_API_KEY:}
+
+jwt:
+  secret: ${JWT_SECRET:dev-only-secret-key-must-be-at-least-32-bytes-long-123456}
+  access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+  refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:2592000000}
 
 spring:
+  datasource:
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=ai_mobile_db;encrypt=true;trustServerCertificate=true}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
   data:
     redis:
       host: ${REDIS_HOST:localhost}
